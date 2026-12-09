@@ -1,124 +1,77 @@
+<div align="center">
+
 # Nanyang Brice
 
-**Backend Architect | FastAPI & Django Expert | Production Systems**
+**Full-stack engineer · secure, multi-tenant backends & the products built on them**
 
-I design and build production-grade backend systems with a relentless focus on clean architecture, performance, and scalability. Specialized in complex domain logic, API integrations, and team-oriented development.
+*Je conçois des API sûres, des systèmes multi-organisations et les produits qui vont avec — depuis Yaoundé, pour le Cameroun et au-delà.*
 
----
+<br>
 
-## 🎯 What I Do
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-- **Production Backend Systems**: Architecture-first development using DDD, Clean Architecture patterns
-- **API Design & Integration**: REST APIs, third-party integrations (Amadeus, OpenAI, payment systems)
-- **Database Architecture**: PostgreSQL optimization, async patterns, migration strategies
-- **DevOps & Deployment**: Docker, GitHub Actions, CI/CD pipelines, production observability
-- **Code Quality**: Testing (pytest, >40% coverage), clean code, mentorship
+📍 Yaoundé, Cameroon (UTC+1) &nbsp;·&nbsp; 🏢 MITS &nbsp;·&nbsp; 🤝 Grassfields Technologies · FairFare
 
----
-
-## 💼 Recent Projects
-
-### **FairFare** - B2B Corporate Travel Platform
-Architected modular Django REST backend for enterprise travel management platform
-- Integrated full Amadeus API suite (Flight Search, Pricing, Booking, Hotels)
-- Engineered proprietary flight-ranking engine (OVI) with weighted scoring
-- Built IMAP email ingestion + OpenAI parsing for automated booking requests
-- Production observability: structlog, Prometheus, health checks
-- **Tech**: Django REST Framework, PostgreSQL, Amadeus API, OpenAI, Docker
-
-**Status**: Production system serving enterprise clients
+</div>
 
 ---
 
-### **SIGIS** - Government Inspection Tracking System
-Built production-grade inspection system for government agency in Cameroon
-- Complex domain logic: multi-mode validation (GPS, QR, SMS), geo-fencing
-- Real-time check-in/check-out with digital signatures
-- Secure document archiving with application-level PII encryption
-- Performance optimized: no N+1 queries, <100ms database response
-- Production observability: structured logging, health monitoring
-- **Tech**: FastAPI (async throughout), PostgreSQL, DDD + Clean Architecture
+## About
 
-**Status**: Deployed and actively used by government agency
+I build systems where **correctness is a feature**: data that stays isolated between customers, writes that can be retried without duplicating, audit trails that can't be quietly rewritten. I care about the unglamorous parts — validation at the boundary, migrations, idempotency, observability — because that's where production systems actually fail.
 
----
+Much of my work targets **Cameroon and French-speaking Africa**: Mobile Money payments, unreliable networks, offline-tolerant tools, and products that have to work on a budget.
 
-## 🛠️ Tech Stack
+## Selected work
 
-**Languages**: Python, JavaScript/TypeScript, Java
+| Project | What it is | Stack |
+|---|---|---|
+| [**Marinade**](https://github.com/nb-bora/Marinade-shop) · [web](https://github.com/nb-bora/marinade-web) | Multi-tenant **restaurant operating system** for Cameroon: ordering, kitchen/bar tickets, till, stock & recipes, Mobile Money payments. Its README lists known limits openly. | FastAPI · Vue 3 · Vuetify |
+| [**Travora**](https://github.com/nb-bora/Travora) | Operations and finance for **travel agencies**: files, quotes, payments, balances and margins without double entry. Tenant isolation **enforced by PostgreSQL row-level security**. | Django · PostgreSQL |
+| [**SipTrack**](https://github.com/nb-bora/SipTrack) | Stock, cash and receivables **audit for bars**: every movement is traceable and attributable, even offline. Decisions documented as ADRs. | Python · ADRs |
+| [**SIGIS**](https://github.com/nb-bora/sigis-backend) ([admin](https://github.com/nb-bora/sigis-admin) · [mobile](https://github.com/nb-bora/sigis-mobile)) | Mission-tracking system for **school inspection** in Cameroon: multi-mode on-site validation, idempotent writes. | FastAPI · TypeScript |
+| [**Nexora**](https://github.com/nb-bora/Nexora) | Secure, cost-aware **LLM gateway**: one OpenAI-compatible endpoint, many providers, hashed API keys, per-tenant rate limits and budgets, ordered fallback with circuit breaker. | Rust |
+| [**OpenFlow**](https://github.com/nb-bora/OpenFlow) | **Immutable audit journal**: SHA-256 hash chain, Ed25519 signatures, offline verification by external auditors. | Go |
+| [**Keystone**](https://github.com/nb-bora/Keystone) | Pluggable, domain-driven **IAM engine** (RBAC / ABAC / ReBAC), framework-agnostic core. | Python · Django |
+| [**Boilerplate**](https://github.com/nb-bora/Boilerplate) | Production-ready **FastAPI starter**: JWT, RBAC, PostgreSQL, Docker, CI. | FastAPI |
 
-**Backend**: FastAPI, Django, Django REST Framework, Spring Boot, Node.js
+Earlier professional work on corporate travel (Amadeus flight/hotel integrations, email ingestion with LLM parsing, ranking engine, observability) lives in private repositories of the organisations above.
 
-**Databases**: PostgreSQL, MySQL, SQLite, Firebase
+## How I work
 
-**API & Integration**: REST API design, Amadeus API, OpenAI, Payment APIs, Email (IMAP)
+- **Isolation by construction** — tenant boundaries enforced in the database (RLS, composite foreign keys), not only in application code.
+- **Safe retries** — idempotent writes and ordered sequences, so a flaky network never means a duplicated payment or message.
+- **Evidence over assertion** — I write down decisions (ADRs), keep limits visible in READMEs, and don't call something verified until a test has actually run.
+- **Security as a baseline** — hashed credentials and tokens, rate limiting, least-privilege database roles, audit logs.
+- **Small, reviewable changes** — conventional commits, CI, linting (Ruff, mypy), tests on the critical paths.
 
-**Architecture**: Domain-Driven Design (DDD), Clean Architecture, Layered Design, MVC
+## Toolbox
 
-**DevOps & Deployment**: Docker, GitHub Actions, CI/CD, Alembic migrations, Conventional Commits
+| | |
+|---|---|
+| **Languages** | Python · TypeScript / JavaScript · Rust · Go · Java · PHP |
+| **Backend** | FastAPI · Django & DRF · Node.js · Spring Boot |
+| **Frontend** | Vue 3 · Vuetify · Pinia · Nuxt |
+| **Data** | PostgreSQL (RLS, migrations, Alembic) · MySQL · SQLite · Redis · Firebase |
+| **Architecture** | Domain-Driven Design · Clean Architecture · multi-tenancy · event/outbox patterns |
+| **Ops & quality** | Docker · GitHub Actions · pytest · Ruff · mypy · structured logging · Prometheus |
 
-**Testing & Quality**: pytest (40-50% coverage), Ruff (lint + format), mypy, Code review focused
+## Work with me
 
-**Soft Skills**: Team mentoring, clear communication, technical writing, architectural thinking
+Open to **backend / full-stack roles**, **freelance API & product builds**, and **architecture or code-review engagements** — particularly where security, multi-tenancy or the African market matter.
 
----
+📧 [nanyangbrice@gmail.com](mailto:nanyangbrice@gmail.com) &nbsp;·&nbsp; 💬 [WhatsApp +237 657 807 309](https://wa.me/237657807309)
 
-## 📈 Key Stats
+<div align="center">
 
-- **370+ contributions** in the last year (consistent, professional pace)
-- **17 repositories** (mix of production systems, learning, utilities)
-- **2x Pull Shark** (10,000+ pull requests reviewed/contributed - shows team player)
-- **Pair Extraordinaire** (mentorship + collaboration)
+<sub>*« Le code de production n'arrive pas par hasard : il vient d'une architecture voulue, de tests sérieux et d'une communication claire. »*</sub>
 
----
-
-## 🤝 Let's Work Together
-
-### Available For:
-✓ **Full-time backend roles** (FastAPI, Django specialists)
-✓ **Freelance projects** (API development, architecture consulting)
-✓ **Code review & mentorship**
-✓ **Architecture consulting** (system design, scalability)
-
-### Quick Links:
-- **Portfolio**: [github.com/nb-bora](https://github.com/nb-bora)
-- **Email**: nanyangbrice@gmail.com
-- **WhatsApp**: +237 657 807 309
-- **Location**: Yaoundé, Cameroon (UTC+1)
-
----
-
-## 🚀 Currently Working On
-
-- **FairFare**: Scaling corporate travel platform
-- **Architecture best practices**: Documenting DDD + Clean Architecture patterns
-- **Open Source**: Contributing to Python ecosystem
-
----
-
-## 💡 Philosophy
-
-> "Production-grade code doesn't happen by accident. It's the result of intentional architecture, rigorous testing, and clear communication."
-
-I believe in:
-- **Clean code first** - If it's not maintainable, it's not done
-- **Tests are not optional** - Coverage = confidence
-- **Architecture matters** - Good systems scale, bad ones don't
-- **Team collaboration** - Code reviews make everyone better
-- **Continuous learning** - The tech changes, you must too
-
----
-
-## 📊 Activity Highlights
-
-Recent commits to production systems:
-- feat(hotel): add Amadeus hotel search integration
-- refactor: optimize database query patterns
-- test: increase coverage to 50%+ on critical paths
-- docs: architecture decision records (ADRs)
-
-See full contributions below ↓
-
----
-
-**Last updated**: July 2026 | [View my work on GitHub →](https://github.com/nb-bora)
+</div>
